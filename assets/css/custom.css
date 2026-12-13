@@ -1,0 +1,175 @@
+/* MKR INVESTMENTS GROUP LTD - small additions to Tailwind */
+
+html { scroll-padding-top: 5.5rem; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.375rem;
+  background: #15212A;
+  color: #F6F4EF;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid #1F3A4D;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+.on-dark :focus-visible { outline-color: #D4B27A; }
+#main:focus-visible { outline: none; }
+
+.hero-bg {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(176, 141, 87, 0.22), transparent 60%),
+    linear-gradient(160deg, #15212A 0%, #1F3A4D 70%, #24465c 100%);
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7A5F35;
+}
+
+.nav-link { position: relative; padding: 0.25rem 0; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: #B08D57;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+
+.text-link {
+  color: #1F3A4D;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #B08D57;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.text-link:hover { color: #7A5F35; }
+.text-link-light {
+  color: #F6F4EF;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #D4B27A;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.text-link-light:hover { color: #D4B27A; }
+
+.card {
+  border: 1px solid rgba(138, 144, 150, 0.3);
+  border-radius: 1rem;
+  background: #F6F4EF;
+  padding: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(21, 33, 42, 0.45); }
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  background: #1F3A4D;
+  color: #D4B27A;
+}
+
+.fact { background: #fff; padding: 1.5rem; }
+.fact-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #525A62;
+}
+.fact-value {
+  margin-top: 0.5rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  color: #1F3A4D;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Legal dialogs */
+.legal-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: #F6F4EF;
+  color: #15212A;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+}
+.legal-dialog[open] { display: flex; flex-direction: column; }
+.legal-dialog::backdrop { background: rgba(21, 33, 42, 0.7); }
+.legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(138, 144, 150, 0.35);
+}
+.dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  color: #1F3A4D;
+}
+.dialog-close:hover { background: rgba(31, 58, 77, 0.1); }
+.legal-body {
+  overflow-y: auto;
+  padding: 1.5rem;
+  line-height: 1.65;
+  color: #2b3740;
+}
+.legal-body h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1F3A4D;
+}
+.legal-body p + p { margin-top: 0.75rem; }
+.legal-body ul { margin: 0.5rem 0 0.75rem 1.25rem; list-style: disc; }
+.legal-body li + li { margin-top: 0.25rem; }
+body.dialog-open { overflow: hidden; }
+
+@media (min-width: 640px) {
+  .legal-head { padding: 1.5rem 2rem; }
+  .legal-body { padding: 1.75rem 2rem 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover { transform: none; }
+}
